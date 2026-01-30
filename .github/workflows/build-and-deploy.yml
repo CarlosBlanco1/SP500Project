@@ -44,7 +44,7 @@ jobs:
             -f SPapi/Dockerfile \
             -t carlosblanco1/sp-api:${{ github.run_number }} \
             -t carlosblanco1/sp-api:latest \
-            .
+            SPapi
 
           docker push carlosblanco1/sp-api --all-tags
 
@@ -52,7 +52,7 @@ jobs:
             -f SPfrontapp/Dockerfile \
             -t carlosblanco1/sp-front:${{ github.run_number }} \
             -t carlosblanco1/sp-front:latest \
-            .
+            SPfrontapp
 
           docker push carlosblanco1/sp-front --all-tags
 
