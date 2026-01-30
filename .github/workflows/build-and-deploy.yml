@@ -12,6 +12,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Debug Docker credential store
+        shell: bash
+        run: |
+            echo "HOME=$HOME"
+            test -f ~/.docker/config.json && cat ~/.docker/config.json || echo "No ~/.docker/config.json"
+            docker info | sed -n '1,80p'
+
+
     #   - name: Use ephemeral Docker config (no credential helper)
     #     shell: bash
     #     run: |
