@@ -12,17 +12,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Use ephemeral Docker config (no credential helper)
-        shell: bash
-        run: |
-            mkdir -p "${RUNNER_TEMP}/.docker"
-            cat > "${RUNNER_TEMP}/.docker/config.json" <<'EOF'
-            {
-            "auths": {}
-            }
-            EOF
-        env:
-            RUNNER_TEMP: ${{ runner.temp }}
+    #   - name: Use ephemeral Docker config (no credential helper)
+    #     shell: bash
+    #     run: |
+    #         mkdir -p "${RUNNER_TEMP}/.docker"
+    #         cat > "${RUNNER_TEMP}/.docker/config.json" <<'EOF'
+    #         {
+    #         "auths": {}
+    #         }
+    #         EOF
+    #     env:
+    #         RUNNER_TEMP: ${{ runner.temp }}
 
       - name: Log into Docker Hub
         uses: docker/login-action@v3
