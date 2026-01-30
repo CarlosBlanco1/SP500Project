@@ -1,0 +1,6 @@
+export function MarketNews() {
+    
+    return <>
+    
+    </>
+}

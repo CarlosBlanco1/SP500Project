@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sp-redis
+  namespace: sp-carlos-n
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sp-redis
+  template:
+    metadata:
+      labels:
+        app: sp-redis
+    spec:
+      containers:
+        - name: sp-redis
+          image: redis:latest
+          ports:
+            - containerPort: 6379
+          volumeMounts:
+            - name: sp-redis-pvc
+              mountPath: /data
+      volumes:
+        - name: sp-redis-pvc
+          persistentVolumeClaim:
+            claimName: sp-redis-pvc

@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sp-front
+  namespace: sp-carlos-n
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sp-front
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: sp-front
+    spec:
+      containers:
+        - name: sp-front
+          image: carlosblanco1/sp-front:${IMAGE_TAG}
+        #   env:
+        #   - name: API_URL
+        #     value: "http://carlos-bryce-chat.duckdns.org/api"
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
