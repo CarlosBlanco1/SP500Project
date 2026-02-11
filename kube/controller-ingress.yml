@@ -2,12 +2,13 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: sp-controller-ingress
+  namespace: sp-carlos-n
   annotations:
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
 spec:
   ingressClassName: nginx
   rules:
-    - host: sp500carlos.duckdns.org
+    - host: sp500.carlosblancodev.com
       http:
         paths:
           - path: /api
