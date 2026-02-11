@@ -13,6 +13,7 @@ export default defineConfig({
     port: 8080,
     strictPort: true,
     host: true,
+    allowedHosts: ['sp500.carlosblancodev.com'],
     origin: "http://0.0.0.0:8080",
   },
 });
