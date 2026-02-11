@@ -3,10 +3,8 @@ kind: Ingress
 metadata:
   name: sp-controller-ingress
   namespace: sp-carlos-n
-  annotations:
-    nginx.ingress.kubernetes.io/ssl-redirect: "true"
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
     - host: sp500.carlosblancodev.com
       http:
