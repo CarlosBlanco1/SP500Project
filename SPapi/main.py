@@ -15,7 +15,7 @@ import numpy as np
 
 r = redis.Redis(host="redis-cache", port=6379, db=0, decode_responses=True)
 
-app = FastAPI()
+app = FastAPI(root_path="/api")
 0
 app.add_middleware(
     CORSMiddleware,
