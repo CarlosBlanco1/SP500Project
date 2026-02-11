@@ -23,6 +23,12 @@ spec:
           image: carlosblanco1/sp-api:${IMAGE_TAG}
           ports:
             - containerPort: 8000
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sp-api-secret
+                  key: API_KEY
           readinessProbe:
             httpGet:
               path: /

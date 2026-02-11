@@ -62,6 +62,14 @@ jobs:
 
           export IMAGE_TAG=${{ github.run_number }}
 
+          kubectl -n sp-carlos-n create secret generic sp-api-secret \
+          --from-literal=API_KEY="${{ secrets.API_KEY }}" \
+          --dry-run=client -o yaml | kubectl apply -f -
+
+          kubectl -n sp-carlos-n create secret generic sp-api-url-secret \
+          --from-literal=API_URL="${{ secrets.API_URL }}" \
+          --dry-run=client -o yaml | kubectl apply -f -
+
           for file in kube/*; do 
               cat "$file" | envsubst | kubectl apply -f -; 
           done

@@ -21,11 +21,14 @@ spec:
       containers:
         - name: sp-front
           image: carlosblanco1/sp-front:${IMAGE_TAG}
-        #   env:
-        #   - name: API_URL
-        #     value: "http://carlos-bryce-chat.duckdns.org/api"
           ports:
             - containerPort: 8080
+          env:
+            - name: VITE_API_BASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: sp-api-url-secret
+                  key: API_URL
           readinessProbe:
             httpGet:
               path: /
