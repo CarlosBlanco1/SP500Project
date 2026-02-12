@@ -3,6 +3,8 @@ kind: Ingress
 metadata:
   name: sp-controller-ingress
   namespace: sp-carlos-n
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: sp-carlos-n-strip-api-prefix@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:
