@@ -368,7 +368,7 @@ def get_prediction():
     today_row = today_row[features]
     today_row = today_row.to_frame().T
 
-    prob_tomorrow_gt = model.predict_proba(today_row)[0, 1]
+    prob_tomorrow_gt = model.predict_proba(today_row)[0, 0]
     
     prediction = {"Confidence" : prob_tomorrow_gt, "WillTomorrowIncrease" : bool(prob_tomorrow_gt >= 0.6)}
     
