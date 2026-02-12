@@ -29,6 +29,9 @@ spec:
                 secretKeyRef:
                   name: sp-api-secret
                   key: API_KEY
+
+            - name: REDIS_CONNECTION_STRING
+              value: "host=sp-redis-svc port=6379"
           readinessProbe:
             httpGet:
               path: /

@@ -1,5 +1,6 @@
 from http.client import HTTPException
 import json
+import os
 from newsapi import get_articles
 from compute_trend import compute_close_ratio_col, compute_trend_col
 from datatransform import to_daily, to_monthly, to_weekly
@@ -11,9 +12,17 @@ import yfinance as yf
 import pandas as pd
 import joblib
 import numpy as np
+import re
 
+redis_connection_string = os.environ["REDIS_CONNECTION_STRING"]
+pattern = r"host=(.*?)\s+port=(.*)$"
+match = re.search(pattern, redis_connection_string)
+redis_host = match.group(1)
+redis_port = match.group(2)
+    
+# r = redis.Redis(host="redis-cache", port=6379, db=0, decode_responses=True)
+r = redis.Redis(host=redis_host, port=redis_port, db=0, decode_responses=True)
 
-r = redis.Redis(host="redis-cache", port=6379, db=0, decode_responses=True)
 
 app = FastAPI()
 0
