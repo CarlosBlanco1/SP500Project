@@ -33,7 +33,7 @@ function TrendBar({ data, period }: { data: DataPoint[]; period: Period }) {
         <div className="font-bold">TREND:&nbsp;</div>
         <div className={[diff < 0 ? "text-red-600" : "text-green-800", "font-bold"].join(" ")}>
           {" "}
-          {diff < 0 ? " -" : " +"}
+          {diff < 0 ? "  " : " +"}
           {diff.toFixed(2)} ({perc_diff}%) {diff < 0 ? "\u25BC" : "\u25B2"}
         </div>
         <div>&nbsp;{period_to_desc[period]}</div>

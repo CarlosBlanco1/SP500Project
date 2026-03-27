@@ -221,6 +221,8 @@ def get_most_recent():
 @app.get("/data/see")
 def get_see_data():
     last_month_see = see.tail(30)
+    last_month_see = last_month_see.dropna()
+    
     return (
         last_month_see["Close"]
         .reset_index()
