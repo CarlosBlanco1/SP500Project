@@ -67,6 +67,7 @@ tech_stock_names = [
 tech_stock_close_data = yf.download(tech_stock_names, period="max")
 
 tech_stock_close_data = tech_stock_close_data.loc["1990-01-01":].copy()
+tech_stock_close_data = tech_stock_close_data.dropna()
 tech_stock_close_data = tech_stock_close_data["Close"]
 
 RANGE_CONFIG = {
