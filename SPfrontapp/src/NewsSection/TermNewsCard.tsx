@@ -8,7 +8,12 @@ export function TermNewsCard({ termNews }: { termNews: TermNewsSummary }) {
           <div className="flex flex-col items-center m-3">
             <div className="flex flex-col border border-gray-200 w-5/6 rounded-xl mt-2">
               <div>
-                <img className="rounded-t-xl" src={termNews.News.ImageUrl}></img>
+                <img className="rounded-t-xl" 
+                src={termNews.News.ImageUrl || "/default.jpeg"}
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = "/default.jpeg";
+                }}></img>
               </div>
               <div className="pl-2 text-lg font-semibold">{termNews.Term}</div>
               <div className="pl-2 text-sm font-light"> {termNews.Mentions} mentions over the last month </div>
